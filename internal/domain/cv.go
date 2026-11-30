@@ -41,3 +41,12 @@ type Skill struct {
 	Name      string
 	SortOrder int
 }
+
+type CV struct {
+	Resume        Resume
+	Projects      []Project
+	Experiences   []Experience
+	Education     []Education
+	Proficiencies []Proficiency
+	Skills        []Skill
+}
