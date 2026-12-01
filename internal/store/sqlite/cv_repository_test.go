@@ -2,25 +2,25 @@ package sqlite
 
 import (
 	"context"
-	"strings"
 	"testing"
 )
 
 func TestGetResume(t *testing.T) {
 	db := newTestDB(t)
-	ctx := context.Background()
+	const wantResidence = "Тестовый город"
+	seedRussianResume(t, db, wantResidence)
 
-	resume, err := db.GetResume(ctx, languageCodeRu)
+	resume, err := db.GetResume(context.Background(), languageCodeRu)
 	if err != nil {
-		t.Fatal(err)
+		t.Fatalf("GetResume: %v", err)
 	}
 
 	if !resume.Residence.Valid {
 		t.Fatal("expected resume residence to be valid")
 	}
 
-	if !strings.Contains(resume.Residence.Value, "Астана") {
-		t.Fatal("expected resume residence to contain 'Астана'")
+	if resume.Residence.Value != wantResidence {
+		t.Errorf("residence = %q, want %q", resume.Residence.Value, wantResidence)
 	}
 }
 
