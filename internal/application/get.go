@@ -11,8 +11,8 @@ type CVService struct {
 	repo Repository
 }
 
-func NewCVService(repo Repository) *CVService {
-	return &CVService{repo: repo}
+func NewCVService(repo Repository) CVService {
+	return CVService{repo: repo}
 }
 
 func (s *CVService) GetCV(ctx context.Context, langCode string) (domain.CV, error) {
