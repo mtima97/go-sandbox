@@ -15,34 +15,34 @@ func NewCVService(repo Repository) *CVService {
 	return &CVService{repo: repo}
 }
 
-func (s *CVService) GetCV(ctx context.Context, langID int) (domain.CV, error) {
+func (s *CVService) GetCV(ctx context.Context, langCode string) (domain.CV, error) {
 	var cv domain.CV
 
-	resume, err := s.repo.GetResume(ctx, langID)
+	resume, err := s.repo.GetResume(ctx, langCode)
 	if err != nil {
 		return domain.CV{}, fmt.Errorf("get resume: %w", err)
 	}
 	cv.Resume = resume
 
-	projects, err := s.repo.GetProjects(ctx, langID)
+	projects, err := s.repo.GetProjects(ctx, langCode)
 	if err != nil {
 		return domain.CV{}, fmt.Errorf("get projects: %w", err)
 	}
 	cv.Projects = projects
 
-	experiences, err := s.repo.GetExperiences(ctx, langID)
+	experiences, err := s.repo.GetExperiences(ctx, langCode)
 	if err != nil {
 		return domain.CV{}, fmt.Errorf("get experiences: %w", err)
 	}
 	cv.Experiences = experiences
 
-	education, err := s.repo.GetEducation(ctx, langID)
+	education, err := s.repo.GetEducation(ctx, langCode)
 	if err != nil {
 		return domain.CV{}, fmt.Errorf("get education: %w", err)
 	}
 	cv.Education = education
 
-	proficiencies, err := s.repo.GetProficiencies(ctx, langID)
+	proficiencies, err := s.repo.GetProficiencies(ctx, langCode)
 	if err != nil {
 		return domain.CV{}, fmt.Errorf("get proficiencies: %w", err)
 	}
