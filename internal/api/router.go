@@ -1,7 +1,7 @@
 package api
 
 import (
-	handlers "test/internal/api/handlers/v2"
+	v1 "test/internal/api/handlers/v1"
 	"test/internal/config"
 	"time"
 
@@ -9,7 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func Register(h handlers.CvHandler, c config.Cfg) *gin.Engine {
+func Register(h v1.CVHandlerV1, c config.Cfg) *gin.Engine {
 	r := gin.Default()
 
 	r.Use(cors.New(cors.Config{
@@ -19,9 +19,9 @@ func Register(h handlers.CvHandler, c config.Cfg) *gin.Engine {
 		MaxAge:       12 * time.Hour,
 	}))
 
-	v2 := r.Group("/api/v2")
+	group := r.Group("/api/v1")
 	{
-		v2.GET("/cv", h.GetCV)
+		group.GET("/profile", h.GetCV)
 	}
 
 	r.NoRoute(h.Default)
