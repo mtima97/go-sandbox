@@ -19,14 +19,11 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to connect to database: %v", err)
 	}
-
 	defer db.Close()
 
 	svc := application.NewCVService(db)
 
-	engine := api.Register(v1.NewCVHandlerV1(&svc), conf)
-
-	if err = engine.Run(conf.AppPort); err != nil {
+	if err = api.Register(v1.NewCVHandlerV1(&svc), conf).Run(conf.AppPort); err != nil {
 		log.Fatal(err)
 	}
 }
