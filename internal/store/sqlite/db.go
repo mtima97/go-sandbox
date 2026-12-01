@@ -7,7 +7,7 @@ import (
 )
 
 type Db struct {
-	db *sql.DB
+	conn *sql.DB
 }
 
 //goland:noinspection GoResourceLeak
@@ -22,9 +22,9 @@ func NewDB(sourceName string) (Db, error) {
 		return Db{}, err
 	}
 
-	return Db{db: db}, nil
+	return Db{conn: db}, nil
 }
 
 func (d Db) Close() error {
-	return d.db.Close()
+	return d.conn.Close()
 }

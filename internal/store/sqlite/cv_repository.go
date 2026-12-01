@@ -37,7 +37,7 @@ where rt.lang_id = ?
 		summary      sql.NullString
 	)
 
-	err = d.db.QueryRowContext(ctx, q, langID).Scan(
+	err = d.conn.QueryRowContext(ctx, q, langID).Scan(
 		&email,
 		&phone,
 		&salary,
@@ -97,7 +97,7 @@ where pt.lang_id = ?
 order by p.id
 `
 
-	rows, err := d.db.QueryContext(ctx, q, langID)
+	rows, err := d.conn.QueryContext(ctx, q, langID)
 	if err != nil {
 		return nil, fmt.Errorf("query projects: %w", err)
 	}
@@ -142,7 +142,7 @@ where et.lang_id = ?
 order by e.id
 `
 
-	rows, err := d.db.QueryContext(ctx, q, langID)
+	rows, err := d.conn.QueryContext(ctx, q, langID)
 	if err != nil {
 		return nil, fmt.Errorf("query experiences: %w", err)
 	}
@@ -200,7 +200,7 @@ where et.lang_id = ?
 order by e.id
 `
 
-	rows, err := d.db.QueryContext(ctx, q, langID)
+	rows, err := d.conn.QueryContext(ctx, q, langID)
 	if err != nil {
 		return nil, fmt.Errorf("query education: %w", err)
 	}
@@ -247,7 +247,7 @@ where pt.lang_id = ?
 order by p.id
 `
 
-	rows, err := d.db.QueryContext(ctx, q, langID)
+	rows, err := d.conn.QueryContext(ctx, q, langID)
 	if err != nil {
 		return nil, fmt.Errorf("query proficiencies: %w", err)
 	}
@@ -283,7 +283,7 @@ from main.skills as s
 order by s.sort_order
 `
 
-	rows, err := d.db.QueryContext(ctx, q)
+	rows, err := d.conn.QueryContext(ctx, q)
 	if err != nil {
 		return nil, fmt.Errorf("query skills: %w", err)
 	}
