@@ -10,7 +10,7 @@ func TestGetResume(t *testing.T) {
 	db := newTestDB(t)
 	ctx := context.Background()
 
-	resume, err := db.GetResume(ctx, 1)
+	resume, err := db.GetResume(ctx, languageCodeRu)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -21,5 +21,14 @@ func TestGetResume(t *testing.T) {
 
 	if !strings.Contains(resume.Residence.Value, "Астана") {
 		t.Fatal("expected resume residence to contain 'Астана'")
+	}
+}
+
+func TestGetResumeRejectsUnsupportedLanguage(t *testing.T) {
+	db := newTestDB(t)
+
+	_, err := db.GetResume(context.Background(), "de")
+	if err == nil {
+		t.Fatal("expected unsupported language error")
 	}
 }
