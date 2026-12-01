@@ -16,8 +16,8 @@ type CVHandlerV1 struct {
 	svc CVGetter
 }
 
-func NewCVHandlerV1(svc CVGetter) *CVHandlerV1 {
-	return &CVHandlerV1{svc: svc}
+func NewCVHandlerV1(svc CVGetter) CVHandlerV1 {
+	return CVHandlerV1{svc: svc}
 }
 
 func (h CVHandlerV1) GetCV(ctx *gin.Context) {
