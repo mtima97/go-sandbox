@@ -4,8 +4,8 @@ type Resume struct {
 	Email        Nullable[string]  `json:"email"`
 	Phone        Nullable[string]  `json:"phone"`
 	Salary       Nullable[float64] `json:"salary"`
-	SalarySuffix Nullable[string]  `json:"salarySuffix"`
-	FullName     Nullable[string]  `json:"fullName"`
+	SalarySuffix Nullable[string]  `json:"salary_suffix"`
+	FullName     Nullable[string]  `json:"full_name"`
 	Residence    Nullable[string]  `json:"residence"`
 	Summary      Nullable[string]  `json:"summary"`
 }
@@ -18,8 +18,8 @@ type Project struct {
 
 type Experience struct {
 	Company     Nullable[string] `json:"company"`
-	StartDate   Nullable[string] `json:"startDate"`
-	EndDate     Nullable[string] `json:"endDate"`
+	StartDate   Nullable[string] `json:"start_date"`
+	EndDate     Nullable[string] `json:"end_date"`
 	Achievement string           `json:"achievement"`
 	Position    Nullable[string] `json:"position"`
 	Location    Nullable[string] `json:"location"`
@@ -27,8 +27,8 @@ type Experience struct {
 
 type Education struct {
 	University  Nullable[string] `json:"university"`
-	StartDate   Nullable[string] `json:"startDate"`
-	EndDate     Nullable[string] `json:"endDate"`
+	StartDate   Nullable[string] `json:"start_date"`
+	EndDate     Nullable[string] `json:"end_date"`
 	Achievement string           `json:"achievement"`
 }
 
@@ -39,7 +39,7 @@ type Proficiency struct {
 
 type Skill struct {
 	Name      string `json:"name"`
-	SortOrder int    `json:"sortOrder"`
+	SortOrder int    `json:"sort_order"`
 }
 
 type CV struct {
