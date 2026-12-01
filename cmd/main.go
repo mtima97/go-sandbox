@@ -1,31 +1,30 @@
 package main
 
 import (
-	"context"
 	"log"
 	"test/internal/api"
-	handlers "test/internal/api/handlers/v2"
+	v1 "test/internal/api/handlers/v1"
+	"test/internal/application"
 	"test/internal/config"
-	service "test/internal/service/v2"
-	"test/internal/store"
+	"test/internal/store/sqlite"
 )
 
 func main() {
-	ctx := context.Background()
-
 	conf, err := config.Load()
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	db, err := store.NewDbConn(ctx, conf)
+	db, err := sqlite.NewDB(conf.DataSourceName)
 	if err != nil {
 		log.Fatalf("failed to connect to database: %v", err)
 	}
 
 	defer db.Close()
 
-	engine := api.Register(handlers.NewCvHandler(service.NewCvService(db)), conf)
+	svc := application.NewCVService(db)
+
+	engine := api.Register(v1.NewCVHandlerV1(&svc), conf)
 
 	if err = engine.Run(conf.AppPort); err != nil {
 		log.Fatal(err)
