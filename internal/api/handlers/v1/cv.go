@@ -21,7 +21,7 @@ func NewCVHandlerV1(svc CVGetter) CVHandlerV1 {
 }
 
 func (h CVHandlerV1) GetCV(ctx *gin.Context) {
-	langCode := ctx.Param("language")
+	langCode := ctx.DefaultQuery("language", "en")
 
 	cv, err := h.svc.GetCV(ctx.Request.Context(), langCode)
 	if err != nil {
