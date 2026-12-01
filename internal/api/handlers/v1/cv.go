@@ -31,3 +31,7 @@ func (h CVHandlerV1) GetCV(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusOK, cv)
 }
+
+func (h CVHandlerV1) Default(ctx *gin.Context) {
+	ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "Not found"})
+}
