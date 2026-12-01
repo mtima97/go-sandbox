@@ -23,7 +23,7 @@ func main() {
 
 	svc := application.NewCVService(db)
 
-	if err = api.Register(v1.NewCVHandlerV1(&svc), conf).Run(conf.AppPort); err != nil {
+	if err = api.Register(v1.NewCVHandlerV1(&svc), conf.AllowedOrigins).Run(conf.AppPort); err != nil {
 		log.Fatal(err)
 	}
 }

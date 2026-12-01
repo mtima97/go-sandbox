@@ -2,18 +2,17 @@ package api
 
 import (
 	v1 "test/internal/api/handlers/v1"
-	"test/internal/config"
 	"time"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
-func Register(h v1.CVHandlerV1, c config.Cfg) *gin.Engine {
+func Register(h v1.CVHandlerV1, allowedOrigins []string) *gin.Engine {
 	r := gin.Default()
 
 	r.Use(cors.New(cors.Config{
-		AllowOrigins: c.AllowedOrigins,
+		AllowOrigins: allowedOrigins,
 		AllowMethods: []string{"GET", "OPTIONS"},
 		AllowHeaders: []string{"Accept", "Content-Type"},
 		MaxAge:       12 * time.Hour,
