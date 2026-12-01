@@ -7,7 +7,12 @@ import (
 	"test/internal/domain"
 )
 
-func (d Db) GetResume(ctx context.Context, langID int) (resume domain.Resume, err error) {
+func (d Db) GetResume(ctx context.Context, langCode string) (resume domain.Resume, err error) {
+	langID, ok := languageID(langCode)
+	if !ok {
+		return domain.Resume{}, fmt.Errorf("unsupported language code %q", langCode)
+	}
+
 	q := `
 select
 	r.email,
@@ -78,7 +83,12 @@ where rt.lang_id = ?
 	return
 }
 
-func (d Db) GetProjects(ctx context.Context, langID int) ([]domain.Project, error) {
+func (d Db) GetProjects(ctx context.Context, langCode string) ([]domain.Project, error) {
+	langID, ok := languageID(langCode)
+	if !ok {
+		return nil, fmt.Errorf("unsupported language code %q", langCode)
+	}
+
 	const q = `
 select p.link, pt.name, pt.points
 from main.project as p
@@ -118,7 +128,12 @@ order by p.id
 }
 
 //goland:noinspection GoUnhandledErrorResult
-func (d Db) GetExperiences(ctx context.Context, langID int) ([]domain.Experience, error) {
+func (d Db) GetExperiences(ctx context.Context, langCode string) ([]domain.Experience, error) {
+	langID, ok := languageID(langCode)
+	if !ok {
+		return nil, fmt.Errorf("unsupported language code %q", langCode)
+	}
+
 	const q = `
 select e.company, e.start_dt, e.end_dt, et.achiev, et.position, et.location
 from main.experience as e
@@ -171,7 +186,12 @@ order by e.id
 }
 
 //goland:noinspection GoUnhandledErrorResult
-func (d Db) GetEducation(ctx context.Context, langID int) ([]domain.Education, error) {
+func (d Db) GetEducation(ctx context.Context, langCode string) ([]domain.Education, error) {
+	langID, ok := languageID(langCode)
+	if !ok {
+		return nil, fmt.Errorf("unsupported language code %q", langCode)
+	}
+
 	const q = `
 select e.university, e.start_dt, e.end_dt, et.achiev
 from main.education as e
@@ -213,7 +233,12 @@ order by e.id
 }
 
 //goland:noinspection GoUnhandledErrorResult
-func (d Db) GetProficiencies(ctx context.Context, langID int) ([]domain.Proficiency, error) {
+func (d Db) GetProficiencies(ctx context.Context, langCode string) ([]domain.Proficiency, error) {
+	langID, ok := languageID(langCode)
+	if !ok {
+		return nil, fmt.Errorf("unsupported language code %q", langCode)
+	}
+
 	const q = `
 select p.level, pt.name
 from main.proficiency as p
