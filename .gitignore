@@ -1,6 +1,7 @@
 .devcontainer
 .idea
 .env
+data/cv.db
 
 # auxiliary
 requests
