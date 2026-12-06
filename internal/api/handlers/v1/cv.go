@@ -2,6 +2,7 @@ package v1
 
 import (
 	"context"
+	"log/slog"
 	"net/http"
 	"test/internal/domain"
 
@@ -22,6 +23,12 @@ func NewCVHandlerV1(svc CVGetter) CVHandlerV1 {
 
 func (h CVHandlerV1) GetCV(ctx *gin.Context) {
 	langCode := ctx.DefaultQuery("language", "en")
+
+	slog.InfoContext(ctx.Request.Context(), "CV requested",
+		"language", langCode,
+		"user_agent", ctx.Request.UserAgent(),
+		"referer", ctx.Request.Referer(),
+	)
 
 	cv, err := h.svc.GetCV(ctx.Request.Context(), langCode)
 	if err != nil {
