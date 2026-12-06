@@ -33,6 +33,6 @@ The application layer depends on its repository interface; the SQLite package im
 
 ## Data and tests
 
-The project moved from PostgreSQL to SQLite. The current application reads a prebuilt database containing one CV and supports two languages. A base `resume` table and separate tables for projects, experience, education, proficiencies, and skills hold the data; language-specific fields live in `_t9n` tables.
+The project uses SQLite. The database file is not stored in Git; `DATA_SOURCE_NAME` must point to an existing database file containing the schema and CV data. The application does not create or seed the database on startup. For Railway, attach a persistent volume and set `DATA_SOURCE_NAME` to the database path on that volume (for example, `/data/cv.db`). A base `resume` table and separate tables for projects, experience, education, proficiencies, and skills hold the data; language-specific fields live in `_t9n` tables.
 
 Repository tests create a fresh SQLite file in `t.TempDir()`, apply `internal/store/sqlite/schema.sql`, and insert synthetic rows. The current tests cover resume retrieval and rejection of an unsupported language. CI runs the Go test suite on pushes to `main`.
