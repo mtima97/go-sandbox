@@ -15,7 +15,7 @@ func NewCVService(repo Repository) CVService {
 	return CVService{repo: repo}
 }
 
-func (s *CVService) GetCV(ctx context.Context, langCode string) (domain.CV, error) {
+func (s CVService) GetCV(ctx context.Context, langCode string) (domain.CV, error) {
 	var cv domain.CV
 
 	resume, err := s.repo.GetResume(ctx, langCode)
